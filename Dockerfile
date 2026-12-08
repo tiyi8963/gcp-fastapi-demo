@@ -4,7 +4,7 @@ WORKDIR /app
 
 # 先複製相依設定檔，善用 Docker Layer 快取加速建置
 COPY pyproject.toml uv.lock ./
-RUN uv sync --frozen --no-dev
+RUN uv sync --no-dev --no-install-project
 
 # 再複製應用程式碼
 COPY . .
